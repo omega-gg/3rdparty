@@ -52,6 +52,8 @@ BuildTools_version="17"
 jom_versionA="1.1.4"
 jom_versionB="1_1_4"
 
+WebView2_version="1.0.4370.26"
+
 #--------------------------------------------------------------------------------------------------
 # iOS
 
@@ -662,6 +664,8 @@ jom="$external/jom/$jom_versionA"
 
 SSL="$external/OpenSSL"
 
+WebView2="$external/WebView2/$WebView2_version"
+
 FFmpeg="$external/FFmpeg/$FFmpeg_version"
 
 VLC3="$external/VLC/$VLC3_version"
@@ -705,6 +709,8 @@ if [ $os = "windows" ]; then
     fi
 
     MSVC_url="https://aka.ms/vs/$BuildTools_version/release/vs_buildtools.exe"
+
+    WebView2_url="https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/$WebView2_version"
 
     jom_url="https://master.qt.io/official_releases/jom/jom_$jom_versionB.zip"
 
@@ -944,10 +950,8 @@ if [ $qt != "qt4" ]; then
         if [ $qt = "qt5" ]; then
 
             Qt_modules="$Qt_modules qtwinextras"
-
-        elif [ $compiler = "msvc" ]; then
-
-            Qt_modules="$Qt_modules qtwebview qtwebengine qtwebchannel qtpositioning"
+        else
+            Qt_modules="$Qt_modules qtwebview"
         fi
 
         echo "bash $install_qt --directory Qt --version $Qt_version --host windows_x86 --toolchain $toolchain $Qt_modules"
@@ -983,7 +987,7 @@ if [ $qt != "qt4" ]; then
 
         if [ $qt = "qt6" ]; then
 
-            Qt_modules="$Qt_modules qtwebview qtwebengine qtwebchannel qtpositioning"
+            Qt_modules="$Qt_modules qtwebview"
         fi
 
         echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --toolchain clang_64 $Qt_modules"
@@ -1652,6 +1656,35 @@ elif [ $1 = "android" ]; then
     copySsl x86_64      "$path"
 
     rm -rf android_openssl
+fi
+
+#--------------------------------------------------------------------------------------------------
+# WebView2
+#--------------------------------------------------------------------------------------------------
+
+# NOTE MinGW: Sky builds the WebView2 backend of Qt WebView.
+if [ $compiler = "mingw" -a $qt = "qt6" ]; then
+
+    echo ""
+    echo "DOWNLOADING WebView2 $WebView2_version"
+    echo $WebView2_url
+
+    curl -L -o WebView2.zip $WebView2_url
+
+    if [ $platform = "win32" ]; then
+
+        arch="x86"
+    else
+        arch="x64"
+    fi
+
+    mkdir -p "$WebView2"
+
+    unzip -qj WebView2.zip "build/native/include/*" -d "$WebView2/include"
+
+    unzip -qj WebView2.zip "build/native/$arch/WebView2Loader.dll" -d "$WebView2"
+
+    rm WebView2.zip
 fi
 
 #--------------------------------------------------------------------------------------------------
