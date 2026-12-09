@@ -625,6 +625,12 @@ else
     grep="grep"
 fi
 
+# NOTE windows: Some Git Bash releases do not ship unzip.
+if [ $host = "windows" ] && ! command -v unzip > /dev/null; then
+
+    choco install -y unzip
+fi
+
 # NOTE windows: Ensure we use the proper find.
 if [ -x /usr/bin/find ]; then
 
