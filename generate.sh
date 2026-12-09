@@ -23,8 +23,8 @@ Qt6_ndk="28.2.13676358"
 # Reference: https://code.videolan.org/videolan/docker-images/blob/master/vlc-debian-android/Dockerfile
 
 QtInstaller_versionA="411"
-QtInstaller_versionB="4.11.0-0-202603231357ifw"
-QtInstaller_versionC="4.11.0-0-202603311245ifw"
+QtInstaller_versionB="4.11.1-0-202612021339ifw"
+QtInstaller_versionC="4.11.1-0-202612021339ifw"
 
 SSL_versionA="1.0.2u"
 SSL_versionB="1.1.1w"
