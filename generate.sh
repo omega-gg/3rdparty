@@ -622,13 +622,13 @@ if [ $host = "macOS" ]; then
 
     grep="ggrep"
 else
+    # NOTE windows: Some Git Bash releases do not ship unzip.
+    if [ $host = "windows" ] && ! command -v unzip > /dev/null; then
+
+        choco install -y unzip
+    fi
+
     grep="grep"
-fi
-
-# NOTE windows: Some Git Bash releases do not ship unzip.
-if [ $host = "windows" ] && ! command -v unzip > /dev/null; then
-
-    choco install -y unzip
 fi
 
 # NOTE windows: Ensure we use the proper find.
