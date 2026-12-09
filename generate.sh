@@ -622,12 +622,6 @@ if [ $host = "macOS" ]; then
 
     grep="ggrep"
 else
-    # NOTE windows: Some Git Bash releases do not ship unzip.
-    if [ $host = "windows" ] && ! command -v unzip > /dev/null; then
-
-        choco install -y unzip
-    fi
-
     grep="grep"
 fi
 
@@ -799,7 +793,15 @@ echo ""
 # Install
 #--------------------------------------------------------------------------------------------------
 
-if [ $1 = "linux" ]; then
+if [ $os = "windows" ]; then
+
+    # NOTE windows: Some Git Bash releases do not ship unzip.
+    if ! command -v unzip > /dev/null; then
+
+        choco install -y unzip
+    fi
+
+elif [ $1 = "linux" ]; then
 
     if [ "$2" = "build" ]; then
 
