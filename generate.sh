@@ -1151,11 +1151,6 @@ if [ $qt != "qt4" -a $platform != "linux32" ]; then
 
             if [ $compiler != "mingw" ]; then
 
-                # NOTE: Required for the webview.
-                moveQtAll "resources" "."
-
-                mv "$Qt"/bin/QtWebEngineProcess* "$QtX"/bin
-
                 mv "$Qt"/plugins/webview/*.dll "$QtX"/plugins/webview
 
                 rm -f "$QtX"/plugins/webview/*d.*
