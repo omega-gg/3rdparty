@@ -254,7 +254,7 @@ DOWNLOAD_DIR=`mktemp -d 2>/dev/null || mktemp -d -t 'install-qt'`
 #
 function compute_url(){
     local COMPONENT=$1
-    local CURL="curl -s -L --retry 3"
+    local CURL="curl --retry 3 -s -L"
     local BASE_URL="${MIRROR}/online/qtsdkrepository/${HOST_OS}/${TARGET_PLATFORM}"
     local ANDROID_ARCH=$(echo ${TOOLCHAIN##android_})
 
