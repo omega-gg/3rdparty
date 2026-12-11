@@ -70,7 +70,7 @@ lib32="/usr/lib/i386-linux-gnu"
 
 JDK_version="17.0.2"
 
-SDK_version="35"
+SDK_version="36"
 
 VLC3_android="3.6.5"
 VLC4_android="4.0.0-eap23"
