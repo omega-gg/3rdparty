@@ -57,8 +57,6 @@ WebView2_version="1.0.4370.26"
 #--------------------------------------------------------------------------------------------------
 # iOS
 
-mobile="simulator"
-
 VLC3_version_iOS="3.6.0-c73b779f-dd8bfdba"
 VLC4_version_iOS="4.0.0a9-a3480636-ba880a0b"
 
@@ -107,6 +105,7 @@ mkdirQt()
     elif [ $platform = "iOS" ]; then
 
         mkdir -p "$QtX"/ios/$1
+        mkdir -p "$QtX"/ios-simulator/$1
 
     else # android
 
@@ -144,7 +143,8 @@ moveQt()
 
     elif [ $platform = "iOS" ]; then
 
-        mv "$Qt"/ios/$1 "$QtX"/ios/$2
+        mv "$Qt"/ios/$1           "$QtX"/ios/$2
+        mv "$Qt"/ios-simulator/$1 "$QtX"/ios-simulator/$2
 
     else # android
 
@@ -182,7 +182,8 @@ moveMobile()
 
     elif [ $platform = "iOS" ]; then
 
-        mv "$Qt"/ios/$1 "$QtX"/ios/$2
+        mv "$Qt"/ios/$1           "$QtX"/ios/$2
+        mv "$Qt"/ios-simulator/$1 "$QtX"/ios-simulator/$2
 
     else # android
 
@@ -1016,17 +1017,12 @@ if [ $qt != "qt4" ]; then
 
         if [ $qt = "qt5" ]; then
 
-            toolchain="ios"
+            toolchains="ios"
 
             Qt="Qt/$Qt_version/ios"
         else
             # NOTE Qt6.12.0: The device and the simulator are separate packages.
-            if [ $mobile = "device" ]; then
-
-                toolchain="ios_device"
-            else
-                toolchain="ios_simulator_arm64"
-            fi
+            toolchains="ios_device ios_simulator_x86_64"
 
             Qt_modules="$Qt_modules qtwebview qtwebchannel qtpositioning"
 
@@ -1039,14 +1035,18 @@ if [ $qt != "qt4" ]; then
             Qt="Qt/$Qt_version"
         fi
 
-        echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --target ios --toolchain $toolchain $Qt_modules"
+        for toolchain in $toolchains; do
 
-        bash $install_qt --directory Qt --version $Qt_version --host mac_x64 \
-                         --target ios --toolchain $toolchain $Qt_modules
+            echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --target ios --toolchain $toolchain $Qt_modules"
 
-        if [ $toolchain != "ios" ]; then
+            bash $install_qt --directory Qt --version $Qt_version --host mac_x64 \
+                             --target ios --toolchain $toolchain $Qt_modules
+        done
 
-            mv "Qt/$Qt_version/$toolchain" "Qt/$Qt_version/ios"
+        if [ $qt = "qt6" ]; then
+
+            mv "$Qt"/ios_device           "$Qt"/ios
+            mv "$Qt"/ios_simulator_x86_64 "$Qt"/ios-simulator
         fi
 
     elif [ $platform = "linux64" ]; then
@@ -1325,34 +1325,43 @@ if [ $qt != "qt4" -a $platform != "linux32" ]; then
 
             cp dist/iOS/toolchain.prf "$QtX"/mkspecs/features
             cp dist/iOS/devices.py    "$QtX"/mkspecs/features/uikit
+
+            folders="."
         else
             $find "$QtX"/macOS/lib -name "*_debug*" -delete
-            $find "$QtX"/ios/lib   -name "*_debug"  -delete
 
-            QtX="$QtX/ios"
+            folders="ios ios-simulator"
 
-            #--------------------------------------------------------------------------------------
-            # NOTE Qt6: We update target_qt otherwise mkspecs are not found.
+            for folder in $folders; do
 
-            expression='s/HostPrefix=.*/HostPrefix=..\/..\/macos/g'
+                $find "$QtX"/$folder/lib -name "*_debug" -delete
 
-            apply $expression "$QtX"/bin/target_qt.conf
+                #----------------------------------------------------------------------------------
+                # NOTE Qt6: We update target_qt otherwise mkspecs are not found.
 
-            expression='s/HostData=.*/HostData=..\/ios/g'
+                expression='s/HostPrefix=.*/HostPrefix=..\/..\/macos/g'
 
-            apply $expression "$QtX"/bin/target_qt.conf
+                apply $expression "$QtX"/$folder/bin/target_qt.conf
 
-            echo "--- sed after ---"
-            cat "$QtX"/bin/target_qt.conf
+                expression='s/HostData=.*/HostData=..\/'$folder'/g'
+
+                apply $expression "$QtX"/$folder/bin/target_qt.conf
+
+                echo "--- sed after ---"
+                cat "$QtX"/$folder/bin/target_qt.conf
+            done
         fi
 
-        rm -f "$QtX"/plugins/platforms/*debug*
-        rm -f "$QtX"/plugins/platforms/darwin/*debug*
-        rm -f "$QtX"/plugins/imageformats/*debug*
-        rm -f "$QtX"/plugins/iconengines/*debug*
-        # NOTE: We want to keep the 'debug' files for qmltooling
+        for folder in $folders; do
 
-        rm "$QtX"/lib/*debug*
+            rm -f "$QtX"/$folder/plugins/platforms/*debug*
+            rm -f "$QtX"/$folder/plugins/platforms/darwin/*debug*
+            rm -f "$QtX"/$folder/plugins/imageformats/*debug*
+            rm -f "$QtX"/$folder/plugins/iconengines/*debug*
+            # NOTE: We want to keep the 'debug' files for qmltooling
+
+            rm -f "$QtX"/$folder/lib/*debug*
+        done
 
     elif [ $platform = "linux64" ]; then
 
