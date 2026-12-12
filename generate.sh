@@ -6,7 +6,7 @@ set -e
 #--------------------------------------------------------------------------------------------------
 
 # NOTE: Also check Sky_artifact.
-artifact="10736"
+artifact="10751"
 
 source="https://omega.gg/get/Sky/3rdparty"
 
