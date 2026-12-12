@@ -57,6 +57,8 @@ WebView2_version="1.0.4370.26"
 #--------------------------------------------------------------------------------------------------
 # iOS
 
+mobile="simulator"
+
 VLC3_version_iOS="3.6.0-c73b779f-dd8bfdba"
 VLC4_version_iOS="4.0.0a9-a3480636-ba880a0b"
 
@@ -1014,8 +1016,18 @@ if [ $qt != "qt4" ]; then
 
         if [ $qt = "qt5" ]; then
 
+            toolchain="ios"
+
             Qt="Qt/$Qt_version/ios"
         else
+            # NOTE Qt6.12.0: The device and the simulator are separate packages.
+            if [ $mobile = "device" ]; then
+
+                toolchain="ios_device"
+            else
+                toolchain="ios_simulator_arm64"
+            fi
+
             Qt_modules="$Qt_modules qtwebview qtwebchannel qtpositioning"
 
             echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --toolchain clang_64 $Qt_modules"
@@ -1027,10 +1039,15 @@ if [ $qt != "qt4" ]; then
             Qt="Qt/$Qt_version"
         fi
 
-        echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --target ios --toolchain ios $Qt_modules"
+        echo "bash $install_qt --directory Qt --version $Qt_version --host mac_x64 --target ios --toolchain $toolchain $Qt_modules"
 
         bash $install_qt --directory Qt --version $Qt_version --host mac_x64 \
-                         --target ios --toolchain ios $Qt_modules
+                         --target ios --toolchain $toolchain $Qt_modules
+
+        if [ $toolchain != "ios" ]; then
+
+            mv "Qt/$Qt_version/$toolchain" "Qt/$Qt_version/ios"
+        fi
 
     elif [ $platform = "linux64" ]; then
 
@@ -1042,7 +1059,9 @@ if [ $qt != "qt4" ]; then
         else
             toolchain="linux_gcc_64"
 
-            Qt_modules="$Qt_modules qtwayland icu qtwebview qtwebengine qtwebchannel qtpositioning"
+            # NOTE Qt6.12.0: The webview plugin for qtwebengine is a separate archive.
+            Qt_modules="$Qt_modules qtwayland icu qtwebview qtwebengine qtwebview_qtwebengine_plugin "\
+"qtwebchannel qtpositioning"
         fi
 
         echo "bash $install_qt --directory Qt --version $Qt_version --host linux_x64 --toolchain gcc_64 $Qt_modules"

@@ -290,11 +290,22 @@ function compute_url(){
             SUBDIR="${TOOLCHAIN}"
         fi
 
-        BASE_URL="${MIRROR}/online/qtsdkrepository/${HOST_OS}/extensions/qtwebengine/${VERNUM}/${SUBDIR}"
-        REMOTE_BASES=("extensions.qtwebengine.${VERNUM}.${TOOLCHAIN}")
+        BASE_URL="${MIRROR}/online/qtsdkrepository/${HOST_OS}/extensions/qtwebengine/${VERNUM}"
+
+        # NOTE Qt6.12.0: The extension has its own version (e.g. 6121/61401/x86_64).
+        EXTENSION="$(${CURL} ${BASE_URL}/ | grep -o -E 'href="[0-9]+/' | grep -o -E '[0-9]+' | sort -n | tail -1)"
+
+        if [ -n "${EXTENSION}" ]; then
+            BASE_URL="${BASE_URL}/${EXTENSION}/${SUBDIR}"
+            REMOTE_BASES=("extensions.qtwebengine.${VERNUM}.${EXTENSION}.${TOOLCHAIN}")
+        else
+            BASE_URL="${BASE_URL}/${SUBDIR}"
+            REMOTE_BASES=("extensions.qtwebengine.${VERNUM}.${TOOLCHAIN}")
+        fi
 
         for REMOTE_BASE in ${REMOTE_BASES[*]}; do
-            REMOTE_PATH="$(${CURL} ${BASE_URL}/${REMOTE_BASE}/ | grep -o -E "[[:alnum:]_.\-]*7z" | grep "${COMPONENT}" | tail -1)"
+            # NOTE Qt6.12.0: The webview plugin archive is next to the qtwebengine one.
+            REMOTE_PATH="$(${CURL} ${BASE_URL}/${REMOTE_BASE}/ | grep -o -E "[[:alnum:]_.\-]*7z" | grep -E "${COMPONENT}[-.]" | tail -1)"
             if [ ! -z "${REMOTE_PATH}" ]; then
                 echo "${BASE_URL}/${REMOTE_BASE}/${REMOTE_PATH}"
                 return 0
@@ -332,6 +343,10 @@ function compute_url(){
             # NOTE: This is required for addons.
             "$base/qt.qt6.${VERSION//./}.addons.${COMPONENT}.${TOOLCHAIN}"
             "$baseAndroid/qt.qt6.${VERSION//./}.addons.${COMPONENT}.${TOOLCHAIN}"
+            #--------------------------------------------------------------------------------------
+            # NOTE Qt6.12.0/ios: Packages are split per toolchain (ios_device, ios_simulator_arm64).
+            "${base}_${TOOLCHAIN#ios_}/qt.qt6.${VERSION//./}.qtforios.${TOOLCHAIN#ios_}"
+            "${base}_${TOOLCHAIN#ios_}/qt.qt6.${VERSION//./}.addons.${COMPONENT}.${TOOLCHAIN}"
             #--------------------------------------------------------------------------------------
             # New repository format (>=6.0.0)
             #--------------------------------------------------------------------------------------
