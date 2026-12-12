@@ -309,7 +309,18 @@ function compute_url(){
 
         base="qt6_${VERSION//./}/qt6_${VERSION//./}"
         baseAndroid="${base}_${ANDROID_ARCH}"
+        # NOTE Qt6.11.0/windows: Packages are split per toolchain under
+        #                        qt6_6110/qt6_6110_msvc2022_64/ (win64_ prefix stripped).
+        #                        Taken from qbs/scripts/install-qt.sh.
+        WIN_TOOLCHAIN_DIR=${TOOLCHAIN#win64_}
         REMOTE_BASES=(
+            #--------------------------------------------------------------------------------------
+            # Windows repository format (>=6.11.0)
+            #--------------------------------------------------------------------------------------
+            # qt6_6110/qt6_6110_msvc2022_64/qt.qt6.6110.win64_msvc2022_64/
+            "${base}_${WIN_TOOLCHAIN_DIR}/qt.qt6.${VERSION//./}.${TOOLCHAIN}"
+            # qt6_6110/qt6_6110_msvc2022_64/qt.qt6.6110.addons.qt5compat.win64_msvc2022_64/
+            "${base}_${WIN_TOOLCHAIN_DIR}/qt.qt6.${VERSION//./}.addons.${COMPONENT}.${TOOLCHAIN}"
             #--------------------------------------------------------------------------------------
             # New repository format (>=6.7.0)
             #--------------------------------------------------------------------------------------

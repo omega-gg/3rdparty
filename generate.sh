@@ -16,7 +16,7 @@ Qt5_version="5.15.2"
 Qt5_modules="qtbase qttools qtdeclarative qtxmlpatterns qtimageformats qtsvg qtmultimedia"
 Qt5_ndk="25.2.9519653"
 
-Qt6_version="6.10.1"
+Qt6_version="6.12.1"
 Qt6_modules="qtbase qttools qtdeclarative qtimageformats qtsvg qtmultimedia qtquick3d qt5compat "\
 "qtshadertools"
 Qt6_ndk="28.2.13676358"
@@ -28,7 +28,7 @@ QtInstaller_versionC="4.11.1-0-202612021339ifw"
 
 SSL_versionA="1.0.2u"
 SSL_versionB="1.1.1w"
-SSL_versionC="3.5.3"
+SSL_versionC="3.5.10"
 
 FFmpeg_version="9.0.2-2"
 
@@ -44,8 +44,8 @@ Sky_artifact="10712"
 #--------------------------------------------------------------------------------------------------
 # Windows
 
-MinGW_versionA="13.1.0"
-MinGW_versionB="1310"
+MinGW_versionA="15.1.0"
+MinGW_versionB="1510"
 
 BuildTools_version="17"
 
@@ -696,7 +696,7 @@ if [ $os = "windows" ]; then
 
         SSL_urlA="https://github.com/IndySockets/OpenSSL-Binaries/raw/refs/heads/master/openssl-$SSL_versionA-i386-win32.zip"
     else
-        MinGW_url="https://master.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw1310/qt.tools.win64_mingw1310/13.1.0-202407240918mingw1310.7z"
+        MinGW_url="https://master.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw$MinGW_versionB/qt.tools.win64_mingw$MinGW_versionB/15.1.0-202610271023mingw$MinGW_versionB.7z"
 
         SSL_urlA="https://github.com/IndySockets/OpenSSL-Binaries/raw/refs/heads/master/openssl-$SSL_versionA-x64_86-win64.zip"
     fi
@@ -1502,14 +1502,8 @@ if [ $1 = "win32" -o $1 = "win64" ]; then
 
     if [ $1 = "win32" ]; then
 
-        path="$MinGW"/mingw32
-    else
-        path="$MinGW"/Tools/mingw"$MinGW_versionB"_64
+        mv "$MinGW"/mingw32/* "$MinGW"
     fi
-
-    mv "$path"/* "$MinGW"
-
-    rm -rf "$MinGW/Tools"
 fi
 
 #--------------------------------------------------------------------------------------------------
