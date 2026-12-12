@@ -19,7 +19,7 @@ Qt5_ndk="25.2.9519653"
 Qt6_version="6.12.1"
 Qt6_modules="qtbase qttools qtdeclarative qtimageformats qtsvg qtmultimedia qtquick3d qt5compat "\
 "qtshadertools"
-Qt6_ndk="28.2.13676358"
+Qt6_ndk="30.0.16248370"
 # Reference: https://code.videolan.org/videolan/docker-images/blob/master/vlc-debian-android/Dockerfile
 
 QtInstaller_versionA="411"
