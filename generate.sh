@@ -695,7 +695,7 @@ if [ $os = "windows" ]; then
 
     if [ $platform = "win32" ]; then
 
-        MinGW_url="https://github.com/niXman/mingw-builds-binaries/releases/download/13.1.0-rt_v11-rev1/i686-13.1.0-release-posix-dwarf-msvcrt-rt_v11-rev1.7z"
+        MinGW_url="https://github.com/niXman/mingw-builds-binaries/releases/download/15.1.0-rt_v12-rev0/i686-15.1.0-release-posix-dwarf-msvcrt-rt_v12-rev0.7z"
 
         SSL_urlA="https://github.com/IndySockets/OpenSSL-Binaries/raw/refs/heads/master/openssl-$SSL_versionA-i386-win32.zip"
     else
