@@ -1022,7 +1022,7 @@ if [ $qt != "qt4" ]; then
             Qt="Qt/$Qt_version/ios"
         else
             # NOTE Qt6.12.0: The device and the simulator are separate packages.
-            toolchains="ios_device ios_simulator_x86_64"
+            toolchains="ios_device ios_simulator_arm64"
 
             Qt_modules="$Qt_modules qtwebview qtwebchannel qtpositioning"
 
@@ -1045,8 +1045,8 @@ if [ $qt != "qt4" ]; then
 
         if [ $qt = "qt6" ]; then
 
-            mv "$Qt"/ios_device           "$Qt"/ios
-            mv "$Qt"/ios_simulator_x86_64 "$Qt"/ios-simulator
+            mv "$Qt"/ios_device          "$Qt"/ios
+            mv "$Qt"/ios_simulator_arm64 "$Qt"/ios-simulator
         fi
 
     elif [ $platform = "linux64" ]; then
