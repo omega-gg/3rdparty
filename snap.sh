@@ -64,12 +64,10 @@ getSource()
 
 getArtifact()
 {
-    # NOTE azure: The download can be truncated without a curl error.
+    # NOTE azure: The download can fail or be truncated without a curl error.
     for i in 1 2 3; do
 
-        curl --retry 3 -L -o $2 $1
-
-        if unzip -tq $2 > /dev/null; then
+        if curl --retry 3 -L -o $2 $1 && unzip -tq $2 > /dev/null; then
 
             return
         fi
