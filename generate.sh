@@ -24,7 +24,7 @@ Qt6_ndk="30.0.16248370"
 
 QtInstaller_versionA="411"
 QtInstaller_versionB="4.11.1-0-202612021339ifw"
-QtInstaller_versionC="4.11.1-0-202612021339ifw"
+QtInstaller_versionC="4.11.1-0-202612161302ifw"
 
 SSL_versionA="1.0.2u"
 SSL_versionB="1.1.1w"
