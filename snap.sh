@@ -65,10 +65,12 @@ getSource()
 getArtifact()
 {
     # NOTE azure: The download can fail or be truncated without a curl error. The resets come in
-    #             bursts so we wait between attempts.
+    #             bursts so we wait between attempts. We check the archive even when curl fails.
     for i in 1 2 3 4 5; do
 
-        if curl --retry 3 -L -o $2 $1 && unzip -tq $2 > /dev/null; then
+        curl -L --speed-limit 1 --speed-time 30 -o $2 $1 || true
+
+        if unzip -tq $2 > /dev/null; then
 
             return
         fi
