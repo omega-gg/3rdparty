@@ -37,9 +37,9 @@ VLC4_version="4.0.0"
 
 #--------------------------------------------------------------------------------------------------
 
-libtorrent_artifact="10778" # 2.1.3
+libtorrent_artifact="1" # 2.1.3
 
-Sky_artifact="10712"
+Sky_artifact="1"
 
 #--------------------------------------------------------------------------------------------------
 # Windows
@@ -511,29 +511,12 @@ getOs()
     fi
 }
 
-getSource()
-{
-    curl -L -o artifacts.json $1
-
-    artifacts=$(cat artifacts.json)
-
-    rm artifacts.json
-
-    echo $artifacts | $grep -Po '"id":.*?[^\\]}}'         | \
-                      $grep "$2\""                        | \
-                      $grep -Po '"downloadUrl":.*?[^\\]"' | \
-                      $grep -o '"[^"]*"$'                 | tr -d '"'
-}
-
 getArtifact()
 {
-    # NOTE azure: The download can fail or be truncated without a curl error. The resets come in
-    #             bursts so we wait between attempts. We check the archive even when curl fails.
+    # NOTE: The download can fail so we wait between attempts.
     for i in 1 2 3 4 5; do
 
-        curl -L --speed-limit 1 --speed-time 30 -o $2 $1 || true
-
-        if unzip -tq $2 > /dev/null; then
+        if curl -fL --speed-limit 1 --speed-time 30 -o $2 $1; then
 
             return
         fi
@@ -611,24 +594,16 @@ else
 fi
 
 #--------------------------------------------------------------------------------------------------
-# NOTE: We use ggrep on macOS because it supports Perl regexp.
 
 if [ $host = "macOS" ]; then
 
-    # NOTE: These generate an error when a package is already installed.
-
+    # NOTE: This generates an error when the package is already installed.
     set +e
-
-    brew install grep
 
     # NOTE macOS: python3 packaging module is required for devices.py.
     brew install python-packaging
 
     set -e
-
-    grep="ggrep"
-else
-    grep="grep"
 fi
 
 # NOTE windows: Ensure we use the proper find.
@@ -688,7 +663,7 @@ Sky="$external/Sky"
 
 thirdparty_url="https://github.com/omega-gg/3rdparty/releases/download/build"
 
-libtorrent_url="https://dev.azure.com/bunjee/libtorrent/_apis/build/builds/$libtorrent_artifact/artifacts"
+libtorrent_url="https://github.com/omega-gg/libtorrent/releases/download/build"
 
 FFmpeg_url="https://github.com/omega-gg/FFmpeg/releases/download/$FFmpeg_version/FFmpeg-$platform.zip"
 
@@ -771,12 +746,7 @@ if [ $1 = "linux" -o $1 = "android" ]; then
     VLC4_url="https://artifacts.videolan.org/vlc/nightly-win64/20261226-0423/vlc-$VLC4_version-dev-win64-53e81c5d.7z"
 fi
 
-Sky_url="https://dev.azure.com/bunjee/Sky/_apis/build/builds/$Sky_artifact/artifacts"
-
-#--------------------------------------------------------------------------------------------------
-# FIXME Azure: grep needs the language to be set to UTF-8.
-
-export LANG=en_US.UTF-8
+Sky_url="https://github.com/omega-gg/Sky/releases/download/build"
 
 #--------------------------------------------------------------------------------------------------
 # Clean
@@ -1768,11 +1738,7 @@ if [ $1 != "iOS" ]; then
         artifact=libtorrent-$name
     fi
 
-    echo ""
-    echo "ARTIFACT $artifact"
-    echo $libtorrent_url
-
-    libtorrent_url=$(getSource $libtorrent_url $artifact)
+    libtorrent_url="$libtorrent_url/$artifact-$libtorrent_artifact.zip"
 
     echo ""
     echo "DOWNLOADING libtorrent"
@@ -1780,13 +1746,9 @@ if [ $1 != "iOS" ]; then
 
     getArtifact $libtorrent_url libtorrent.zip
 
-    unzip -q libtorrent.zip
+    unzip -q libtorrent.zip -d "$external"
 
     rm libtorrent.zip
-
-    unzip -q $artifact/libtorrent.zip -d "$external"
-
-    rm -rf $artifact
 fi
 
 #--------------------------------------------------------------------------------------------------
@@ -1893,11 +1855,7 @@ if [ $os = "mobile" ]; then
         artifact="Sky-linux64-$qt"
     fi
 
-    echo ""
-    echo "ARTIFACT $artifact"
-    echo $Sky_url
-
-    Sky_url=$(getSource $Sky_url $artifact)
+    Sky_url="$Sky_url/$artifact-$Sky_artifact.zip"
 
     echo ""
     echo "DOWNLOADING Sky"
@@ -1910,10 +1868,4 @@ if [ $os = "mobile" ]; then
     unzip -q Sky.zip -d "$Sky"
 
     rm Sky.zip
-
-    path="$Sky/$artifact"
-
-    unzip -q "$path"/Sky.zip -d "$Sky"
-
-    rm -rf "$path"
 fi

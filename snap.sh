@@ -5,7 +5,7 @@ set -e
 # Settings
 #--------------------------------------------------------------------------------------------------
 
-VLC_artifact="10431"
+VLC_artifact="1"
 
 VLC3_version="3.0.24"
 VLC4_version="4.0.0"
@@ -48,29 +48,12 @@ extract()
     cp -r "$path"/vlc "$output"
 }
 
-getSource()
-{
-    curl -L -o artifacts.json $1
-
-    artifacts=$(cat artifacts.json)
-
-    rm artifacts.json
-
-    echo $artifacts | grep -Po '"id":.*?[^\\]}}'         | \
-                      grep "$2\""                        | \
-                      grep -Po '"downloadUrl":.*?[^\\]"' | \
-                      grep -o '"[^"]*"$'                 | tr -d '"'
-}
-
 getArtifact()
 {
-    # NOTE azure: The download can fail or be truncated without a curl error. The resets come in
-    #             bursts so we wait between attempts. We check the archive even when curl fails.
+    # NOTE: The download can fail so we wait between attempts.
     for i in 1 2 3 4 5; do
 
-        curl -L --speed-limit 1 --speed-time 30 -o $2 $1 || true
-
-        if unzip -tq $2 > /dev/null; then
+        if curl -fL --speed-limit 1 --speed-time 30 -o $2 $1; then
 
             return
         fi
@@ -100,7 +83,7 @@ external="$PWD/linux"
 
 VLC="$external/VLC"
 
-VLC_url="https://dev.azure.com/bunjee/snap/_apis/build/builds/$VLC_artifact/artifacts"
+VLC_url="https://github.com/omega-gg/snap/releases/download/build"
 
 #--------------------------------------------------------------------------------------------------
 # Extract
@@ -115,11 +98,7 @@ if [ $2 = "vlc3" -o $2 = "vlc4" ]; then
         artifact="VLC4-linux64"
     fi
 
-    echo ""
-    echo "ARTIFACT $artifact"
-    echo $VLC_url
-
-    VLC_url=$(getSource $VLC_url $artifact)
+    VLC_url="$VLC_url/$artifact-$VLC_artifact.zip"
 
     echo ""
     echo "DOWNLOADING VLC"
@@ -129,15 +108,9 @@ if [ $2 = "vlc3" -o $2 = "vlc4" ]; then
 
     mkdir -p "$VLC"
 
-    unzip -q VLC.zip -d "$VLC"
+    unzip -q VLC.zip -d "$VLC"/snap
 
     rm VLC.zip
-
-    path="$VLC/$artifact"
-
-    unzip -q "$path"/VLC.zip -d "$VLC"/snap
-
-    rm -rf "$path"
 
     if [ $2 = "vlc3" ]; then
 
