@@ -1,6 +1,7 @@
 3rdparty
 ---
 [![azure](https://dev.azure.com/bunjee/3rdparty/_apis/build/status/omega-gg.3rdparty)](https://dev.azure.com/bunjee/3rdparty/_build)
+[![build](https://github.com/omega-gg/3rdparty/actions/workflows/build.yml/badge.svg)](https://github.com/omega-gg/3rdparty/actions/workflows/build.yml)
 
 3rdparty is the [Sky kit](https://omega.gg/Sky) dependencies repository.<br>
 

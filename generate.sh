@@ -1465,6 +1465,9 @@ if [ $qt != "qt4" -a $platform != "linux32" ]; then
             moveMobile "plugins/multimedia/lib*.so" "plugins/multimedia"
             moveMobile "plugins/webview/lib*.so"    "plugins/webview"
 
+            # NOTE Qt/android: We remove static libraries to stay under GitHub's 2 GB limit.
+            rm -f "$QtX"/*/lib/*.a
+
             #--------------------------------------------------------------------------------------
             # NOTE Qt6: We update target_qt otherwise mkspecs are not found.
 

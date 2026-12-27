@@ -5,6 +5,7 @@ OTHER_FILES += generate.sh \
                environment.sh \
                README.md \
                .azure-pipelines.yml \
+               .github/workflows/build.yml \
                dist/generate.sh \
                dist/install-qt.sh \
                dist/showvcvars.bat \
