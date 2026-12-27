@@ -598,6 +598,7 @@ fi
 if [ $host = "macOS" ]; then
 
     # NOTE: This generates an error when the package is already installed.
+
     set +e
 
     # NOTE macOS: python3 packaging module is required for devices.py.
