@@ -6,7 +6,7 @@ set -e
 #--------------------------------------------------------------------------------------------------
 
 # NOTE: Also check Sky_artifact.
-artifact="10787"
+artifact="2"
 
 source="https://omega.gg/get/Sky/3rdparty"
 
@@ -686,7 +686,7 @@ Sky="$external/Sky"
 
 #--------------------------------------------------------------------------------------------------
 
-thirdparty_url="https://dev.azure.com/bunjee/3rdparty/_apis/build/builds/$artifact/artifacts"
+thirdparty_url="https://github.com/omega-gg/3rdparty/releases/download/build"
 
 libtorrent_url="https://dev.azure.com/bunjee/libtorrent/_apis/build/builds/$libtorrent_artifact/artifacts"
 
@@ -853,12 +853,8 @@ if [ "$2" != "build" -a "$2" != "clean" ]; then
 
     name="$name-$qt"
 
-    echo "ARTIFACT 3rdparty-$name"
-    echo $thirdparty_url
+    thirdparty_url="$thirdparty_url/3rdparty-$name-$artifact.zip"
 
-    thirdparty_url=$(getSource $thirdparty_url 3rdparty-$name)
-
-    echo ""
     echo "DOWNLOADING 3rdparty-$name"
     echo $thirdparty_url
 
@@ -867,13 +863,9 @@ if [ "$2" != "build" -a "$2" != "clean" ]; then
     echo ""
     echo "EXTRACTING 3rdparty-$name"
 
-    unzip -q 3rdparty.zip
+    unzip -qo 3rdparty.zip
 
     rm 3rdparty.zip
-
-    unzip -qo 3rdparty-$name/3rdparty.zip
-
-    rm -rf 3rdparty-$name
 
     exit 0
 fi
