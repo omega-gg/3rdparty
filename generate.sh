@@ -724,9 +724,9 @@ if [ $os = "windows" ]; then
 
     if [ $platform = "win32" ]; then
 
-        VLC4_url="https://artifacts.videolan.org/vlc/nightly-$platform-llvm/20260604-0426/vlc-$VLC4_version-dev-$platform-13f988a2.7z"
+        VLC4_url="https://artifacts.videolan.org/vlc/nightly-$platform-llvm/20261226-0425/vlc-$VLC4_version-dev-$platform-53e81c5d.7z"
     else
-        VLC4_url="https://artifacts.videolan.org/vlc/nightly-$platform/20260604-0428/vlc-$VLC4_version-dev-$platform-13f988a2.7z"
+        VLC4_url="https://artifacts.videolan.org/vlc/nightly-$platform/20261226-0423/vlc-$VLC4_version-dev-$platform-53e81c5d.7z"
     fi
 
 elif [ $1 = "macOS" ]; then
@@ -735,9 +735,9 @@ elif [ $1 = "macOS" ]; then
 
     VLC3_url="https://download.videolan.org/pub/videolan/vlc/$VLC3_version/macosx/vlc-$VLC3_version-universal.dmg"
 
-    VLC4_url="https://artifacts.videolan.org/vlc/nightly-macos-x86_64/20260604-0415/vlc-macos-sdk-$VLC4_version-dev-intel64-13f988a2.tar.gz"
+    VLC4_url="https://artifacts.videolan.org/vlc/nightly-macos-x86_64/20261226-0415/vlc-macos-sdk-$VLC4_version-dev-intel64-53e81c5d.tar.gz"
 
-    VLC4_url_arm64="https://artifacts.videolan.org/vlc/nightly-macos-arm64/20260604-0416/vlc-macos-sdk-$VLC4_version-dev-arm64-13f988a2.tar.gz"
+    VLC4_url_arm64="https://artifacts.videolan.org/vlc/nightly-macos-arm64/20261226-0414/vlc-macos-sdk-$VLC4_version-dev-arm64-53e81c5d.tar.gz"
 
 elif [ $1 = "iOS" ]; then
 
@@ -768,7 +768,7 @@ if [ $1 = "linux" -o $1 = "android" ]; then
 
     VLC3_url="https://download.videolan.org/pub/videolan/vlc/$VLC3_version/win64/vlc-$VLC3_version-win64.7z"
 
-    VLC4_url="https://artifacts.videolan.org/vlc/nightly-win64/20260604-0428/vlc-$VLC4_version-dev-win64-13f988a2.7z"
+    VLC4_url="https://artifacts.videolan.org/vlc/nightly-win64/20261226-0423/vlc-$VLC4_version-dev-win64-53e81c5d.7z"
 fi
 
 Sky_url="https://dev.azure.com/bunjee/Sky/_apis/build/builds/$Sky_artifact/artifacts"
